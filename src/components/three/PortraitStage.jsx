@@ -39,11 +39,11 @@ export default function PortraitStage({ portrait, className }) {
   const onReady = useCallback(() => setReady(true), []);
 
   return (
-    <div ref={ref} className={cn("relative", className)}>
+    <div ref={ref} className={cn("relative overflow-hidden", className)}>
       {/* glow behind the figure */}
       <div
         aria-hidden="true"
-        className="absolute left-1/2 top-[42%] aspect-square w-[85%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(34,211,238,0.35),rgba(129,140,248,0.18)_45%,transparent_70%)] blur-2xl"
+        className="pointer-events-none absolute left-1/2 top-[42%] aspect-square w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(34,211,238,0.35),rgba(129,140,248,0.18)_45%,transparent_70%)] blur-2xl"
       />
 
       <Image

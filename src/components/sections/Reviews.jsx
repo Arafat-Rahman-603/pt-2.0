@@ -35,7 +35,7 @@ function ReviewCard({ r }) {
   );
 }
 
-export default function Reviews({ data }) {
+function ReviewsSection({ data }) {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   // staggered parallax columns
@@ -61,4 +61,9 @@ export default function Reviews({ data }) {
       </div>
     </section>
   );
+}
+
+export default function Reviews({ data }) {
+  if (!data?.enabled || !data.items?.length) return null;
+  return <ReviewsSection data={data} />;
 }

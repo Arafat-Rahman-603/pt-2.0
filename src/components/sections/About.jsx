@@ -39,49 +39,53 @@ export default function About({ data }) {
   const imgWrap = useRef(null);
   const { scrollYProgress } = useScroll({ target: imgWrap, offset: ["start end", "end start"] });
   const imgY = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
-  const rotate = useTransform(scrollYProgress, [0, 1], [-6, 4]);
+  const rotate = useTransform(scrollYProgress, [0, 1], [-3, 2]);
 
   return (
     <section id="about" className="section-pad relative">
       <div className="container-x">
         <SectionHeading eyebrow={data.eyebrow} title={data.title} highlight={data.highlight} subtitle={data.subtitle} />
 
-        <div className="grid items-center gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+        <div className="grid items-center gap-12 sm:gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
           {/* Portrait */}
-          <Reveal y={60} className="relative mx-auto w-full max-w-sm lg:max-w-none">
+          <Reveal y={60} className="relative mx-auto w-full max-w-[18.5rem] px-3 sm:max-w-sm sm:px-0 lg:max-w-none">
             <motion.div ref={imgWrap} style={{ rotate }} className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/10 shadow-2xl">
               <motion.div style={{ y: imgY }} className="absolute -inset-[10%]">
                 <Image src={data.image} alt={data.imageAlt} fill sizes="(min-width: 1024px) 30vw, 80vw" className="object-cover" />
               </motion.div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#030712]/80 via-transparent to-transparent" />
-              <div className="glass absolute bottom-5 left-5 right-5 rounded-2xl px-5 py-4">
-                <p className="font-display text-lg font-semibold text-white">{data.name}</p>
+              <div className="glass absolute bottom-4 left-4 right-4 rounded-2xl px-4 py-3 sm:bottom-5 sm:left-5 sm:right-5 sm:px-5 sm:py-4">
+                <p className="font-display text-base font-semibold text-white sm:text-lg">{data.name}</p>
                 <p className="text-xs text-cyan-300/90">{data.badge}</p>
               </div>
             </motion.div>
-            <div aria-hidden="true" className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-gradient-to-br from-cyan-500/30 via-blue-500/10 to-violet-500/30 blur-2xl" />
+            <div aria-hidden="true" className="pointer-events-none absolute -inset-2 -z-10 rounded-[2.5rem] bg-gradient-to-br from-cyan-500/30 via-blue-500/10 to-violet-500/30 blur-2xl sm:-inset-4" />
           </Reveal>
 
           {/* Copy */}
-          <div>
+          <div className="min-w-0">
             {data.bio.map((p, i) => (
               <ScrollLitParagraph
                 key={i}
                 text={p}
-                className={i === 0 ? "font-display text-2xl font-medium leading-snug text-white md:text-3xl" : "mt-6 text-lg leading-relaxed text-gray-300"}
+                className={
+                  i === 0
+                    ? "font-display text-xl font-medium leading-snug text-white sm:text-2xl md:text-3xl"
+                    : "mt-5 text-base leading-relaxed text-gray-300 sm:mt-6 sm:text-lg"
+                }
               />
             ))}
 
-            <RevealGroup className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <RevealGroup className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:grid-cols-4 sm:gap-4">
               {data.stats.map((s) => (
-                <RevealItem key={s.label} className="glass rounded-2xl p-5 text-center">
-                  <Counter value={s.value} suffix={s.suffix} className="font-display text-3xl font-bold text-gradient" />
-                  <p className="mt-1 text-[11px] uppercase tracking-[0.15em] text-gray-500">{s.label}</p>
+                <RevealItem key={s.label} className="glass rounded-2xl p-4 text-center sm:p-5">
+                  <Counter value={s.value} suffix={s.suffix} className="font-display text-2xl font-bold text-gradient sm:text-3xl" />
+                  <p className="mt-1 text-[10px] uppercase tracking-[0.12em] text-gray-500 sm:text-[11px] sm:tracking-[0.15em]">{s.label}</p>
                 </RevealItem>
               ))}
             </RevealGroup>
 
-            <RevealGroup className="mt-6 grid gap-4 sm:grid-cols-3">
+            <RevealGroup className="mt-5 grid gap-4 sm:mt-6 md:grid-cols-3">
               {data.highlights.map((h) => (
                 <RevealItem key={h.title} className="group glass rounded-2xl p-5 transition-colors hover:border-cyan-400/30">
                   <span className="mb-3 grid size-10 place-items-center rounded-xl bg-cyan-400/10 text-cyan-300 transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-6">

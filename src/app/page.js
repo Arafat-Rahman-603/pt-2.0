@@ -14,7 +14,6 @@ import Reviews from "@/components/sections/Reviews";
 import About from "@/components/sections/About";
 import Skills from "@/components/sections/Skills";
 import Resume from "@/components/sections/Resume";
-import Education from "@/components/sections/Education";
 import Contact from "@/components/sections/Contact";
 
 export default function HomePage() {
@@ -37,7 +36,6 @@ export default function HomePage() {
           <About data={home.about} />
           <Skills data={home.skills} />
           <Resume data={home.resume} />
-          <Education data={home.education} />
           <Contact data={home.contact} socials={socials} />
         </main>
         <Footer data={footer} navigation={navigation} socials={socials} siteName={site.name} />

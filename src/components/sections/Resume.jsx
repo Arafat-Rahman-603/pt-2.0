@@ -21,7 +21,7 @@ export default function Resume({ data }) {
         <SectionHeading eyebrow={data.eyebrow} title={data.title} highlight={data.highlight} subtitle={data.subtitle} />
 
         <Reveal y={50} className="mx-auto max-w-3xl">
-          <div className="glass relative overflow-hidden rounded-[2rem] p-8 text-center md:p-12">
+          <div className="glass relative overflow-hidden rounded-[2rem] p-6 text-center sm:p-8 md:p-12">
             <div aria-hidden="true" className="absolute -left-20 -top-20 size-60 rounded-full bg-cyan-500/20 blur-3xl" />
             <div aria-hidden="true" className="absolute -bottom-20 -right-20 size-60 rounded-full bg-violet-500/20 blur-3xl" />
             <span className="relative mx-auto mb-6 grid size-16 place-items-center rounded-2xl bg-gradient-to-br from-cyan-400 to-violet-500 text-white shadow-[0_10px_40px_-10px_rgba(34,211,238,0.6)]">
@@ -43,15 +43,15 @@ export default function Resume({ data }) {
 
       <dialog
         ref={dialog}
-        className="modal m-auto w-[min(64rem,calc(100%-2rem))] overflow-hidden rounded-2xl border border-white/10 bg-[#0b1022] p-0 text-white shadow-2xl"
+        className="modal m-auto w-[min(64rem,calc(100%-1.5rem))] overflow-hidden rounded-2xl border border-white/10 bg-[#0b1022] p-0 text-white shadow-2xl sm:w-[min(64rem,calc(100%-2rem))]"
         aria-labelledby="resume-title"
         onClick={(e) => e.target === e.currentTarget && close()}
         data-lenis-prevent
       >
-        <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4">
-          <h3 id="resume-title" className="font-display text-lg font-semibold">{data.modalTitle}</h3>
-          <div className="flex gap-2">
-            <a href={data.file} download className="rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-black hover:bg-cyan-300">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-5 sm:py-4">
+          <h3 id="resume-title" className="font-display text-base font-semibold sm:text-lg">{data.modalTitle}</h3>
+          <div className="flex shrink-0 items-center gap-2">
+            <a href={data.file} download className="whitespace-nowrap rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-black hover:bg-cyan-300 sm:px-4 sm:text-sm">
               Download
             </a>
             <button onClick={close} className="grid size-9 place-items-center rounded-full border border-white/15 hover:bg-white/10" aria-label="Close resume preview">

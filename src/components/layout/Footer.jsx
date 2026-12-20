@@ -12,20 +12,20 @@ export default function Footer({ data, navigation, socials, siteName }) {
   const year = new Date().getFullYear();
 
   return (
-    <footer ref={ref} className="relative overflow-hidden border-t border-white/5 pt-20">
+    <footer ref={ref} className="relative overflow-hidden border-t border-white/5 pt-16 sm:pt-20">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent" />
-      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 h-60 w-[40rem] -translate-x-1/2 rounded-full bg-cyan-500/10 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 h-60 w-[min(40rem,100vw)] -translate-x-1/2 rounded-full bg-cyan-500/10 blur-3xl" />
 
-      <div className="relative px-5 sm:px-8 lg:px-16">
+      <div className="relative px-4 sm:px-8 lg:px-16">
       <div className="container-x">
-        <div className="flex flex-col gap-12 md:flex-row md:items-start md:justify-between">
+        <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between md:gap-12">
           <div className="max-w-xs">
             <p className="font-display text-2xl font-bold text-gradient">{siteName}</p>
             <p className="mt-3 text-sm leading-relaxed text-gray-500">{data.tagline}</p>
           </div>
 
           <nav aria-label="Footer">
-            <ul className="grid grid-cols-2 gap-x-10 gap-y-3 sm:grid-cols-3">
+            <ul className="grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-3 sm:gap-x-10">
               {navigation.links.map((l) => (
                 <li key={l.id}>
                   <a href={`#${l.id}`} className="group relative text-sm text-gray-400 transition-colors hover:text-white">
@@ -59,12 +59,12 @@ export default function Footer({ data, navigation, socials, siteName }) {
         <motion.p
           aria-hidden="true"
           style={{ y, scale }}
-          className="mt-16 select-none text-balance text-center font-display text-[clamp(2.25rem,0.5rem+5vw,6.5rem)] font-bold leading-[0.95] tracking-tighter text-transparent [-webkit-text-stroke:1px_rgba(148,163,184,0.3)]"
+          className="mt-14 select-none text-balance text-center font-display text-[clamp(1.75rem,0.75rem+4.5vw,6.5rem)] font-bold leading-[0.98] tracking-tighter text-transparent [-webkit-text-stroke:1px_rgba(148,163,184,0.3)] sm:mt-16"
         >
           {data.bigText}
         </motion.p>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/5 py-8 text-xs text-gray-500 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/5 py-7 text-center text-xs text-gray-500 md:flex-row md:gap-4 md:py-8 md:pr-20 md:text-left">
           <p>
             © {year} <span className="text-gray-300">{siteName}</span>. All rights reserved.
           </p>

@@ -29,12 +29,12 @@ export default function TechMarquee({ items }) {
                 key={`${t}-${i}`}
                 className={
                   r === 0
-                    ? "font-display text-[clamp(1.75rem,1rem+3vw,3.5rem)] font-bold uppercase tracking-tight text-white/90"
-                    : "font-display text-[clamp(1.75rem,1rem+3vw,3.5rem)] font-bold uppercase tracking-tight text-transparent [-webkit-text-stroke:1px_rgba(148,163,184,0.45)]"
+                    ? "font-display text-[clamp(1.35rem,0.9rem+2.8vw,3.5rem)] font-bold uppercase tracking-tight text-white/90"
+                    : "font-display text-[clamp(1.35rem,0.9rem+2.8vw,3.5rem)] font-bold uppercase tracking-tight text-transparent [-webkit-text-stroke:1px_rgba(148,163,184,0.45)]"
                 }
               >
                 {t}
-                <span className="mx-4 text-cyan-400/80" aria-hidden="true">✦</span>
+                <span className="mx-3 text-cyan-400/80 sm:mx-4" aria-hidden="true">✦</span>
               </li>
             ))}
           </motion.ul>

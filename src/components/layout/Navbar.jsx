@@ -41,9 +41,11 @@ export default function Navbar({ navigation, siteName }) {
     if (!open) return;
     const onKey = (e) => e.key === "Escape" && setOpen(false);
     document.documentElement.style.overflow = "hidden";
+    document.documentElement.dataset.menuOpen = "true";
     window.addEventListener("keydown", onKey);
     return () => {
       document.documentElement.style.overflow = "";
+      delete document.documentElement.dataset.menuOpen;
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
@@ -55,32 +57,32 @@ export default function Navbar({ navigation, siteName }) {
         animate={{ y: hidden && !open ? -110 : 0, opacity: 1 }}
         transition={{ duration: 0.5, ease: EASE }}
         className={cn(
-          "fixed inset-x-0 top-0 z-50 flex justify-center px-4 transition-[padding] duration-500",
-          scrolled ? "pt-3" : "pt-5"
+          "fixed inset-x-0 top-0 z-50 flex justify-center px-3 transition-[padding] duration-500 sm:px-4",
+          scrolled ? "pt-3" : "pt-4 sm:pt-5"
         )}
       >
         <div
           className={cn(
-            "flex w-full items-center justify-between rounded-full transition-all duration-500",
+            "flex w-full items-center justify-between gap-2 rounded-full transition-all duration-500",
             scrolled
-              ? "max-w-4xl border border-white/10 bg-[#030712]/70 px-3 py-2 pl-6 shadow-[0_20px_50px_rgba(0,0,0,0.45)] backdrop-blur-xl"
-              : "max-w-7xl border border-transparent px-2 py-2"
+              ? "max-w-4xl border border-white/10 bg-[#030712]/70 px-3 py-2 pl-4 shadow-[0_20px_50px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:pl-6"
+              : "max-w-7xl border border-transparent px-1 py-2 sm:px-2"
           )}
         >
-          <a href="#home" className="group flex items-center gap-0.5 font-display text-xl font-bold tracking-tight" aria-label={`${siteName} — home`}>
+          <a href="#home" className="group flex shrink-0 items-center gap-0.5 whitespace-nowrap font-display text-xl font-bold tracking-tight" aria-label={`${siteName} — home`}>
             <span className="text-gradient">{brand}</span>
             <span className="text-cyan-400 transition-transform duration-300 group-hover:scale-150">.</span>
           </a>
 
           <nav aria-label="Primary" className="hidden md:block">
-            <ul className="flex items-center gap-1">
+            <ul className="flex items-center gap-0.5 lg:gap-1">
               {links.map(({ id, label }) => (
                 <li key={id}>
                   <a
                     href={`#${id}`}
                     aria-current={active === id ? "true" : undefined}
                     className={cn(
-                      "relative block rounded-full px-4 py-2 text-sm font-medium transition-colors",
+                      "relative block whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium transition-colors lg:px-4",
                       active === id ? "text-white" : "text-gray-400 hover:text-gray-100"
                     )}
                   >
@@ -98,11 +100,11 @@ export default function Navbar({ navigation, siteName }) {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <a
               href={cta.href}
               data-cursor="hover"
-              className="hidden items-center gap-2 rounded-full bg-white px-5 py-2 text-sm font-semibold text-black transition-colors hover:bg-cyan-300 sm:inline-flex"
+              className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-white px-4 py-2 text-sm font-semibold text-black transition-colors hover:bg-cyan-300 sm:inline-flex lg:px-5"
             >
               <span className="size-2 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]" aria-hidden="true" />
               {cta.label}
@@ -126,18 +128,19 @@ export default function Navbar({ navigation, siteName }) {
         {open && (
           <motion.div
             id="mobile-menu"
+            data-lenis-prevent
             initial={{ clipPath: "circle(0% at calc(100% - 2.5rem) 2.5rem)" }}
             animate={{ clipPath: "circle(150% at calc(100% - 2.5rem) 2.5rem)" }}
             exit={{ clipPath: "circle(0% at calc(100% - 2.5rem) 2.5rem)" }}
             transition={{ duration: 0.6, ease: EASE }}
-            className="fixed inset-0 z-40 flex flex-col bg-[#030712]/95 px-6 pb-10 pt-28 backdrop-blur-2xl md:hidden"
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-[#030712]/95 px-4 pb-8 pt-24 backdrop-blur-2xl sm:px-6 sm:pb-10 sm:pt-28 md:hidden"
           >
             <nav aria-label="Mobile">
               <motion.ul
                 initial="hidden"
                 animate="show"
                 variants={{ show: { transition: { staggerChildren: 0.06, delayChildren: 0.15 } } }}
-                className="space-y-2"
+                className="space-y-1.5 sm:space-y-2"
               >
                 {links.map(({ id, label, icon }, i) => (
                   <motion.li
@@ -148,7 +151,7 @@ export default function Navbar({ navigation, siteName }) {
                       href={`#${id}`}
                       onClick={() => setOpen(false)}
                       className={cn(
-                        "flex items-center gap-4 rounded-2xl border px-4 py-4 font-display text-2xl font-semibold transition-colors",
+                        "flex items-center gap-3.5 rounded-2xl border px-4 py-3 font-display text-xl font-semibold transition-colors sm:gap-4 sm:py-4 sm:text-2xl",
                         active === id ? "border-cyan-400/30 bg-cyan-400/10 text-white" : "border-transparent text-gray-400"
                       )}
                     >

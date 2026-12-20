@@ -79,8 +79,8 @@
 }
 
 @utility section-pad {
-  padding-block: clamp(5rem, 4rem + 6vw, 9rem);
-  padding-inline: clamp(1.25rem, 0.5rem + 3vw, 4rem);
+  padding-block: clamp(4.25rem, 3.5rem + 5.5vw, 9rem);
+  padding-inline: clamp(1rem, 0.5rem + 2.5vw, 4rem);
 }
 
 @utility container-x {
@@ -159,6 +159,12 @@
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-stopped { overflow: clip; }
+
+/* Hide third-party chat widget while full-screen mobile menu is open */
+html[data-menu-open="true"] #aether-chat-container {
+  opacity: 0;
+  pointer-events: none;
+}
 
 /* Native <dialog> entry/exit */
 dialog.modal {

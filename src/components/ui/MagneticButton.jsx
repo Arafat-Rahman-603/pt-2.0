@@ -57,7 +57,7 @@ export default function MagneticButton({
       whileTap={{ scale: 0.96 }}
       data-cursor="hover"
       className={cn(
-        "group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-7 py-3.5 text-sm font-semibold transition-[box-shadow,background-color] duration-300",
+        "group relative inline-flex min-h-11 items-center justify-center gap-2 overflow-hidden rounded-full px-5 py-3 text-sm font-semibold transition-[box-shadow,background-color] duration-300 sm:px-7 sm:py-3.5",
         styles[variant],
         className
       )}

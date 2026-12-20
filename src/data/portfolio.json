@@ -3,11 +3,11 @@
     "name": "Arafat Rahman",
     "shortName": "Arafat",
     "url": "https://arafatcodes.vercel.app",
-    "title": "Arafat Rahman | Full Stack Software Developer Portfolio",
+    "title": "Arafat Rahman | Full-Stack Developer, AI & Automation Engineer",
     "titleTemplate": "%s | Arafat Rahman",
-    "description": "Official portfolio of Arafat Rahman, Full Stack Software Developer from Bangladesh specializing in React, Next.js, Node.js, and MongoDB. Browse projects, skills, and resume.",
-    "shortDescription": "Official portfolio of Arafat Rahman, Full Stack Software Developer from Bangladesh specializing in React, Next.js, Node.js, and MongoDB.",
-    "role": "Full Stack Software Developer",
+    "description": "Portfolio of Arafat Rahman, a Full-Stack Developer, AI & Automation Engineer, and AI Agent Builder working across web and mobile applications, backend APIs (Node.js, Express.js, Rust/Axum), databases, AI integrations, business automation, and cloud deployment.",
+    "shortDescription": "Full-Stack Developer, AI & Automation Engineer, and AI Agent Builder engineering web and mobile applications, APIs, AI-powered products, and automation systems.",
+    "role": "Full-Stack Developer | AI & Automation Engineer | AI Agent Builder",
     "location": "Dhaka, Bangladesh",
     "country": "Bangladesh",
     "locale": "en_US",
@@ -21,70 +21,86 @@
     },
     "keywords": [
       "Arafat Rahman",
-      "Arafatcodes",
-      "Full Stack Software Developer",
-      "Frontend Developer Bangladesh",
-      "MERN Stack Developer",
-      "Next.js Developer Dhaka",
-      "React Developer",
-      "Software Engineer Portfolio"
+      "Arafat Codes",
+      "Full-Stack Developer",
+      "AI & Automation Engineer",
+      "AI Agent Builder",
+      "Software Developer",
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "Rust Axum",
+      "PostgreSQL",
+      "Drizzle ORM",
+      "MongoDB",
+      "React Native",
+      "Expo",
+      "n8n",
+      "GoHighLevel",
+      "AWS EC2",
+      "AWS S3",
+      "AWS IAM",
+      "Docker"
     ],
     "knowsAbout": [
-      "Software Development",
-      "Web Development",
-      "Full Stack Development",
+      "Full-Stack Development",
       "React.js",
       "Next.js",
+      "TypeScript",
       "Node.js",
       "Express.js",
+      "Rust (Axum)",
       "MongoDB",
-      "Tailwind CSS",
-      "Framer Motion",
-      "JavaScript",
-      "MERN Stack"
+      "PostgreSQL",
+      "Drizzle ORM",
+      "AI API Integration",
+      "AI Agent Development",
+      "n8n",
+      "GoHighLevel (GHL)",
+      "AWS EC2",
+      "AWS S3",
+      "AWS IAM",
+      "Docker",
+      "React Native",
+      "Expo"
     ]
   },
 
   "socials": [
     { "label": "GitHub", "icon": "github", "href": "https://github.com/Arafat-Rahman-603" },
-    { "label": "LinkedIn", "icon": "linkedin", "href": "https://www.linkedin.com/in/arafatrahman603" },
-    { "label": "Facebook", "icon": "facebook", "href": "https://www.facebook.com/profile.php?id=100080753802018" }
+    { "label": "LinkedIn", "icon": "linkedin", "href": "https://www.linkedin.com/in/arafatrahman603/" }
   ],
 
   "navigation": {
     "brand": "Arafat",
     "links": [
       { "id": "home", "label": "Home", "icon": "home" },
-      { "id": "journey", "label": "Journey", "icon": "book-open" },
+      { "id": "journey", "label": "Experience", "icon": "briefcase" },
       { "id": "projects", "label": "Projects", "icon": "folder-open" },
       { "id": "about", "label": "About", "icon": "user" },
       { "id": "skills", "label": "Skills", "icon": "zap" },
       { "id": "contact", "label": "Contact", "icon": "mail" }
     ],
-    "cta": { "label": "Hire Me", "href": "#contact" }
+    "cta": { "label": "Let's Talk", "href": "#contact" }
   },
 
   "pages": {
     "home": {
       "hero": {
-        "badge": "Available for freelance work",
-        "greeting": "Hi, I'm",
+        "badge": "Full-Stack Software · AI & Automation",
+        "greeting": "Arafat Rahman",
+        "headline": "Engineering Scalable Software, AI Agents & Automation.",
+        "headlineHighlight": ["AI", "Agents", "Automation."],
         "name": "Arafat Rahman",
         "roles": [
-          "Full Stack Developer",
-          "MERN Stack Developer",
-          "React Developer",
-          "Next.js Developer",
-          "JavaScript Enthusiast"
+          "Full-Stack Software Developer",
+          "AI & Automation Engineer",
+          "AI Agent Builder"
         ],
-        "description": "I craft responsive, high-performance web apps with React, Next.js, Tailwind CSS, Node.js & MongoDB — focused on clean UI and seamless UX.",
+        "description": "I build full-stack web and mobile applications, backend APIs, AI-powered products, and business automation systems — combining modern software engineering with practical AI workflows.",
         "primaryCta": { "label": "View Projects", "href": "#projects" },
         "secondaryCta": { "label": "Download Resume", "href": "/ArafatRahmanResume.pdf", "download": true },
-        "stats": [
-          { "value": 10, "suffix": "+", "label": "Projects Built" },
-          { "value": 12, "suffix": "+", "label": "Technologies" },
-          { "value": 1, "suffix": "+", "label": "Years Experience" }
-        ],
+        "stats": [],
         "portrait": {
           "image": "/images/profile/avatar-3d.webp",
           "depth": "/images/profile/avatar-3d-depth.webp",
@@ -94,69 +110,74 @@
       },
 
       "marquee": [
-        "React", "Next.js", "Node.js", "Express", "MongoDB", "Tailwind CSS",
-        "Framer Motion", "Three.js", "Socket.io", "Redux", "Zustand", "JWT"
+        "Next.js",
+        "React.js",
+        "TypeScript",
+        "Node.js",
+        "Rust (Axum)",
+        "MongoDB",
+        "PostgreSQL",
+        "Drizzle ORM",
+        "n8n",
+        "GoHighLevel",
+        "AWS",
+        "Docker",
+        "React Native",
+        "Expo",
+        "Framer Motion"
       ],
 
       "journey": {
-        "eyebrow": "Digital Brochure",
-        "title": "Discover",
-        "highlight": "My Journey",
-        "subtitle": "Scroll through the chapters that shape how I build for the web.",
+        "eyebrow": "Professional Experience & Journey",
+        "title": "Experience &",
+        "highlight": "Journey",
+        "subtitle": "Cross-platform product engineering at Manageo alongside full-stack software, AI integration, and workflow automation work.",
         "chapters": [
           {
             "id": 1,
-            "title": "Hi, I'm Arafat Rahman",
-            "description": "A passionate Full-Stack Developer turning complex ideas into clean, user-friendly experiences.",
-            "icon": "user",
-            "accentFrom": "#a855f7",
-            "accentTo": "#ec4899",
-            "tags": ["Developer", "Problem Solver", "Bangladesh"]
+            "kicker": "Professional Experience · Company",
+            "title": "Manageo",
+            "subtitle": "Personal & Team Operating System",
+            "description": "Full-stack and cross-platform engineering across Manageo's Next.js web application, Rust (Axum) backend, MongoDB database, and Expo / React Native mobile app.",
+            "highlights": [
+              "Developed web and mobile interfaces for tasks, messaging, calls, workspaces, and PWA workflows.",
+              "Built backend APIs, timezone-aware scheduling workflows, NextAuth/JWT authentication, and Firebase Cloud Messaging (FCM) push notifications.",
+              "Improved reliability across Android, web, and API workflows through UX audits and typechecking."
+            ],
+            "icon": "briefcase",
+            "accentFrom": "#22d3ee",
+            "accentTo": "#818cf8",
+            "tags": ["Next.js", "Rust (Axum)", "MongoDB", "React Native", "Expo", "NextAuth / JWT", "FCM"]
           },
           {
             "id": 2,
-            "title": "MERN Stack Specialist",
-            "description": "Building responsive full-stack web applications with React, Next.js, Node.js, Express, and MongoDB.",
+            "kicker": "Development Experience",
+            "title": "Full-Stack Development",
+            "description": "Building full-stack web applications and admin dashboards using React.js, Next.js, TypeScript, Node.js, Express.js, MongoDB, PostgreSQL, and REST APIs.",
             "icon": "code",
-            "accentFrom": "#6366f1",
-            "accentTo": "#06b6d4",
-            "tags": ["React", "Next.js", "Node", "MongoDB"]
+            "accentFrom": "#06b6d4",
+            "accentTo": "#3b82f6",
+            "tags": ["React.js", "Next.js", "TypeScript", "Node.js", "Express.js", "MongoDB", "PostgreSQL"]
           },
           {
             "id": 3,
-            "title": "Fluid Framer Animations",
-            "description": "Designing beautiful, pixel-perfect interfaces with smooth transitions and micro-interactions using Framer Motion.",
-            "icon": "palette",
+            "kicker": "Development Experience",
+            "title": "AI & Automation",
+            "description": "Designing AI API and LLM integrations, n8n workflows, GoHighLevel CRM automation, business process automation, and agentic workflow experiments.",
+            "icon": "bot",
             "accentFrom": "#10b981",
             "accentTo": "#06b6d4",
-            "tags": ["Framer Motion", "UI", "Micro-interactions"]
+            "tags": ["AI Integrations", "n8n", "GoHighLevel", "CRM Automation", "AI Agents"]
           },
           {
             "id": 4,
-            "title": "Optimized Performance",
-            "description": "Every project is crafted for optimal rendering, accessibility, and high performance from day one.",
-            "icon": "gauge",
-            "accentFrom": "#f59e0b",
-            "accentTo": "#ef4444",
-            "tags": ["Core Web Vitals", "a11y", "SEO"]
-          },
-          {
-            "id": 5,
-            "title": "Version Control & Teams",
-            "description": "Experienced in writing scalable architectures, Git-based workflows, and collaborating effectively to build products.",
-            "icon": "git-branch",
-            "accentFrom": "#ec4899",
-            "accentTo": "#8b5cf6",
-            "tags": ["Git", "GitHub", "Teamwork"]
-          },
-          {
-            "id": 6,
-            "title": "Production Deployment",
-            "description": "Deploying secure apps to Vercel, Railway, Render, Docker, and configuring automated CI/CD workflows.",
-            "icon": "shield",
-            "accentFrom": "#3b82f6",
-            "accentTo": "#8b5cf6",
-            "tags": ["Vercel", "Railway", "Docker", "CI/CD"]
+            "kicker": "Development Experience",
+            "title": "Website Development",
+            "description": "Developing responsive business websites, landing pages, and multi-page sites using Next.js, WordPress, and Elementor with clean UI optimization.",
+            "icon": "globe",
+            "accentFrom": "#8b5cf6",
+            "accentTo": "#ec4899",
+            "tags": ["Next.js", "WordPress", "Elementor", "Responsive UI", "Landing Pages"]
           }
         ]
       },
@@ -165,183 +186,187 @@
         "eyebrow": "Selected Work",
         "title": "My",
         "highlight": "Projects",
-        "subtitle": "A collection of products, platforms and experiments I've designed and shipped.",
-        "featuredCount": 4,
+        "subtitle": "Full-stack platforms, AI-powered applications, e-commerce systems, and interactive builds.",
+        "featuredCount": 5,
         "items": [
           {
-            "slug": "floka",
-            "title": "Floka",
-            "live": "https://floka-one.vercel.app/",
-            "code": "https://github.com/Arafat-Rahman-603",
-            "image": "/images/projects/floka.webp",
-            "description": "Floka is a next-generation animated website.",
-            "tech": ["Next.js", "Tailwind", "Framer Motion", "Three.js", "Resend", "JWT"],
+            "slug": "manageo",
+            "title": "Manageo",
+            "category": "Personal & Team OS",
+            "status": "Completed",
+            "live": "https://manageo.axiomixs.com/",
+            "code": "https://github.com/Arafat-Rahman-603/manageo",
+            "image": "/images/projects/manageo.webp",
+            "description": "Personal and team operating system combining tasks, notes, secure vault, finance tracking, real-time messaging, and push notifications across web, Rust backend, and Expo mobile.",
+            "tech": ["Next.js", "TypeScript", "Tailwind CSS", "Rust (Axum)", "MongoDB", "React Native", "PWA"],
             "accent": "#22d3ee"
           },
           {
-            "slug": "fancy-planet",
-            "title": "Fancy Planet",
-            "live": "https://fancyplanet.vercel.app/",
-            "code": "https://github.com/Arafat-Rahman-603/project-0012",
-            "image": "/images/projects/fancy.webp",
-            "description": "Fancy Planet is a cutting-edge e-commerce platform where style meets substance. Explore a curated collection of premium products, enjoy seamless browsing, and discover new favorites with every click.",
-            "tech": ["Next.js", "Tailwind", "MongoDB", "Express.js", "Nodemailer", "JWT"],
-            "accent": "#f472b6"
+            "slug": "sello-os",
+            "title": "Sello OS",
+            "category": "Seller Management Platform",
+            "status": "In Progress",
+            "live": "https://selloos.axiomixs.com",
+            "code": null,
+            "image": "/images/projects/sello-os.webp",
+            "description": "Facebook seller-focused order management platform being developed to help online sellers organize orders, inventory, and daily business workflows.",
+            "tech": ["Next.js 15", "TypeScript", "Tailwind CSS", "shadcn/ui", "Express.js", "Drizzle ORM", "Neon PostgreSQL", "JWT", "Zod", "Cloudinary", "Brevo", "Upstash"],
+            "accent": "#818cf8"
           },
           {
             "slug": "webcrafter-ai",
             "title": "WebCrafter AI",
+            "category": "AI-Powered Website Builder",
+            "status": "Completed",
             "live": "https://webcrafter-ai.vercel.app",
             "code": "https://github.com/Arafat-Rahman-603/WebCrafter-AI",
             "image": "/images/projects/webcrafter.webp",
-            "description": "An AI-powered web app that generates websites from user prompts. Built using Next.js and Node.js, with AI integration for real-time UI and content generation.",
-            "tech": ["Next.js", "Tailwind", "MongoDB", "Express.js", "Nodemailer", "OpenRouter"],
+            "description": "Full-stack AI website builder that generates responsive HTML, CSS, JavaScript, and Tailwind CSS websites from natural-language prompts using LLM integration.",
+            "tech": ["Next.js", "Tailwind CSS", "Redux Toolkit", "Node.js", "Express.js", "MongoDB", "LLM Integration"],
             "accent": "#a78bfa"
           },
           {
             "slug": "aether-ai",
-            "title": "AetherAI",
+            "title": "AetherAI.js",
+            "category": "AI Development",
+            "status": "Completed",
             "live": "https://aether-ai-support.vercel.app",
             "code": "https://github.com/Arafat-Rahman-603/AetherAI",
             "image": "/images/projects/ai-sup.webp",
-            "description": "AetherAI is an AI-powered SaaS platform for customer support, enabling businesses to provide instant and intelligent responses to user queries.",
-            "tech": ["Next.js", "Tailwind", "MongoDB", "Clerk"],
+            "description": "Embeddable AI customer support bot platform (AetherAI.js) with a management dashboard and drop-in script widget powered by LLM API integration.",
+            "tech": ["Next.js", "TypeScript", "Tailwind CSS", "MongoDB", "LLM Integration", "Clerk", "Framer Motion"],
             "accent": "#38bdf8"
           },
           {
-            "slug": "uber-clone",
-            "title": "Uber (Clone)",
-            "live": "https://uber-beta-ten.vercel.app",
-            "code": "https://github.com/Arafat-Rahman-603/Uber-Clone",
-            "image": "/images/projects/uber.webp",
-            "description": "Uber clone with real-time location tracking and ride booking.",
-            "tech": ["React.js", "Tailwind", "Express.js", "MongoDB", "JWT", "Zustand"],
-            "accent": "#facc15"
+            "slug": "fancy-planet",
+            "title": "Fancy Planet",
+            "category": "E-commerce Dashboard",
+            "status": "Completed",
+            "live": "https://fancyplanet.vercel.app/",
+            "code": "https://github.com/Arafat-Rahman-603/project-0012",
+            "image": "/images/projects/fancy.webp",
+            "description": "Full-stack e-commerce storefront and admin management dashboard with product catalog, cart, order tracking, authentication, and backend APIs.",
+            "tech": ["Next.js", "TypeScript", "Tailwind CSS", "Express.js", "MongoDB", "Zustand", "Cloudinary", "JWT"],
+            "accent": "#f472b6"
           },
           {
-            "slug": "portfolio",
-            "title": "Portfolio Website",
-            "live": "/",
-            "code": "https://github.com/Arafat-Rahman-603/pt-2.0",
-            "image": "/images/projects/p.webp",
-            "description": "Personal portfolio built with Next.js, Tailwind CSS and Three.js featuring smooth scroll animations.",
-            "tech": ["Next.js", "Tailwind", "Framer Motion", "Three.js"],
+            "slug": "floka",
+            "title": "Floka",
+            "category": "Interactive Web App",
+            "status": "Experimental",
+            "live": "https://floka-one.vercel.app/",
+            "code": null,
+            "image": "/images/projects/floka.webp",
+            "description": "Interactive animated web application exploring motion-driven layouts and 3D visual accents.",
+            "tech": ["Next.js", "Tailwind CSS", "Framer Motion", "Three.js", "Resend", "JWT"],
             "accent": "#22d3ee"
           },
           {
             "slug": "chatterly",
             "title": "Chatterly",
+            "category": "Real-Time Web App",
+            "status": "Completed",
             "live": "https://nexchat-frontend.vercel.app/",
             "code": "https://github.com/Arafat-Rahman-603/nexchat-frontend",
             "image": "/images/projects/p-5.webp",
-            "description": "Real-time messaging app with authentication and sockets.",
+            "description": "Real-time messaging web application featuring authentication and socket-based live communication.",
             "tech": ["Zustand", "MongoDB", "Socket.io", "JWT"],
             "accent": "#34d399"
           },
           {
             "slug": "nextshop",
-            "title": "E-commerce Website",
+            "title": "NextShop",
+            "category": "E-commerce Web App",
+            "status": "Completed",
             "live": "https://nextshop-two.vercel.app/",
             "code": "https://github.com/Arafat-Rahman-603/nextshop-frontend",
             "image": "/images/projects/p4.webp",
-            "description": "Full-stack e-commerce platform with modern UI.",
-            "tech": ["Next.js", "MongoDB", "Redux", "Express.js"],
+            "description": "Full-stack e-commerce web application built with Next.js, Redux Toolkit, Express.js, and MongoDB.",
+            "tech": ["Next.js", "MongoDB", "Redux Toolkit", "Express.js"],
             "accent": "#fb923c"
           },
           {
             "slug": "home-rent",
             "title": "Home Rent App",
+            "category": "Web Application",
+            "status": "Experimental",
             "live": "https://home-rent-one.vercel.app",
             "code": "https://github.com/Arafat-Rahman-603/Home-Rent",
             "image": "/images/projects/p1.webp",
-            "description": "Property browsing demo platform.",
-            "tech": ["React", "Express", "MongoDB", "Redux"],
+            "description": "Property browsing demo application built with React.js, Express.js, MongoDB, and Redux Toolkit.",
+            "tech": ["React.js", "Express.js", "MongoDB", "Redux Toolkit"],
             "accent": "#60a5fa"
-          },
-          {
-            "slug": "global-chat",
-            "title": "Global Chat App",
-            "live": "https://chatterly-puce.vercel.app",
-            "code": "https://github.com/Arafat-Rahman-603/Fontend",
-            "image": "/images/projects/p2.webp",
-            "description": "Simple global chat application.",
-            "tech": ["React", "Socket.io", "Express.js"],
-            "accent": "#c084fc"
           },
           {
             "slug": "k72-clone",
             "title": "K72 Clone",
+            "category": "Frontend Motion Experiment",
+            "status": "Experimental",
             "live": "https://k72-ca-eta.vercel.app/",
             "code": "https://github.com/Arafat-Rahman-603/K72-ca",
             "image": "/images/projects/p3.webp",
-            "description": "Frontend clone with stunning GSAP animation effects.",
-            "tech": ["React", "GSAP", "Tailwind"],
+            "description": "Frontend animation experiment recreating bold visual transitions and motion patterns with React.js and GSAP.",
+            "tech": ["React.js", "GSAP", "Tailwind CSS"],
             "accent": "#a3e635"
           }
         ]
       },
 
       "reviews": {
+        "enabled": false,
         "eyebrow": "Testimonials",
         "title": "Client",
         "highlight": "Reviews",
-        "subtitle": "Real feedback from people who trusted me with their ideas.",
-        "items": [
-          {
-            "name": "Sakib Hasan",
-            "project": "NextShop — E-commerce Website",
-            "avatar": "SH",
-            "accentFrom": "#8b5cf6",
-            "accentTo": "#9333ea",
-            "rating": 5,
-            "review": "I commissioned the NextShop platform for my online store and the result blew me away. The UI is slick and modern, checkout flow is seamless, and the admin panel is intuitive. Product loading is blazing fast thanks to Next.js. Highly recommended for anyone looking to launch a premium e-commerce experience!"
-          },
-          {
-            "name": "Noor Rahman",
-            "project": "Chatterly — Global Chat App",
-            "avatar": "NR",
-            "accentFrom": "#10b981",
-            "accentTo": "#0d9488",
-            "rating": 5,
-            "review": "Chatterly is exactly what our team needed for real-time collaboration. Messages appear instantly, the interface is clean, and it just works — even on slow connections. The developer went above and beyond with smooth animations and a thoughtful UX that keeps conversations flowing naturally. Brilliant work!"
-          },
-          {
-            "name": "Nil Ahmed",
-            "project": "AetherAI — Customer Support Platform",
-            "avatar": "NA",
-            "accentFrom": "#06b6d4",
-            "accentTo": "#2563eb",
-            "rating": 5,
-            "review": "We integrated AetherAI into our support workflow and response times dropped dramatically. The AI handles routine queries perfectly, the dashboard is easy to navigate, and the whole system scales without issues. The attention to detail — from the onboarding flow to the real-time analytics — is exceptional."
-          }
-        ]
+        "subtitle": "",
+        "items": []
       },
 
       "about": {
         "eyebrow": "About Me",
         "title": "Who",
         "highlight": "I Am",
-        "subtitle": "A passionate developer from Bangladesh building modern, scalable, and visually stunning web experiences.",
-        "badge": "Full Stack Developer · MERN Stack",
+        "subtitle": "Full-Stack Developer, AI & Automation Engineer, and AI Agent Builder focused on practical, maintainable software.",
+        "badge": "Full-Stack · AI & Automation · Mobile",
         "name": "Arafat Rahman",
         "image": "/images/profile/profile.webp",
         "imageAlt": "Portrait of Arafat Rahman",
         "bio": [
-          "Hello! I'm Arafat Rahman, a passionate Full-Stack Developer who loves turning complex ideas into clean, user-friendly experiences.",
-          "I specialise in building modern UIs with React & Next.js, crafting robust backends with Node.js & MongoDB, and delivering delightful interactions through smooth animations and thoughtful design."
+          "I'm Arafat Rahman, a software developer working across full-stack web and mobile applications, backend APIs, AI integrations, business automation, and cloud deployment.",
+          "My technical work spans React.js, Next.js, TypeScript, Node.js, Express.js, Rust (Axum), MongoDB, PostgreSQL with Drizzle ORM, and Expo / React Native — paired with AWS (EC2, S3, IAM), practical Docker usage, n8n workflows, GoHighLevel automation, and LLM-powered features.",
+          "I focus on solving concrete operational problems with clean architecture, reliable cross-platform behavior, and maintainable code. Alongside my technical work at Manageo, I also run AXIOMIXSBD, an independent website development business kept separate from my engineering employment experience."
         ],
-        "stats": [
-          { "value": 1, "suffix": "+", "label": "Years Experience" },
-          { "value": 10, "suffix": "+", "label": "Projects Built" },
-          { "value": 12, "suffix": "+", "label": "Technologies" },
-          { "value": 100, "suffix": "%", "label": "Passion" }
-        ],
+        "stats": [],
         "highlights": [
-          { "icon": "target", "title": "Problem Solver", "description": "I love breaking down complex challenges into clean, elegant solutions." },
-          { "icon": "zap", "title": "Performance Focused", "description": "Every app I build is optimized for speed, accessibility, and scalability." },
-          { "icon": "palette", "title": "UI/UX Driven", "description": "I care deeply about pixel-perfect, intuitive, and beautiful interfaces." }
+          {
+            "icon": "target",
+            "title": "Systems-Minded Engineering",
+            "description": "Designing maintainable frontend, backend, database, and API layers around real product requirements."
+          },
+          {
+            "icon": "workflow",
+            "title": "AI & Workflow Automation",
+            "description": "Connecting LLM APIs, n8n, GoHighLevel, and agentic workflows to automate repetitive operations."
+          },
+          {
+            "icon": "smartphone",
+            "title": "Cross-Platform Execution",
+            "description": "Shipping cohesive web, PWA, and React Native / Expo mobile experiences with production deployment discipline."
+          }
         ],
-        "tags": ["React", "Next.js", "TypeScript", "Node.js", "MongoDB", "Tailwind CSS", "Framer Motion", "REST APIs"],
+        "tags": [
+          "Next.js",
+          "TypeScript",
+          "Node.js",
+          "Rust (Axum)",
+          "MongoDB",
+          "PostgreSQL",
+          "n8n",
+          "GoHighLevel",
+          "AWS",
+          "Docker",
+          "React Native",
+          "AI Agents"
+        ],
         "ctas": [
           { "label": "View GitHub", "href": "https://github.com/Arafat-Rahman-603", "icon": "github", "external": true },
           { "label": "Contact Me", "href": "#contact" }
@@ -349,85 +374,189 @@
       },
 
       "skills": {
-        "eyebrow": "What I Work With",
+        "eyebrow": "Technical Stack",
         "title": "Skills &",
-        "highlight": "Expertise",
-        "subtitle": "A curated set of technologies I use to craft high-performance, scalable, and beautiful digital experiences.",
+        "highlight": "Technologies",
+        "subtitle": "Technologies, platforms, and systems I work with across full-stack engineering, AI, automation, mobile, and cloud deployment.",
         "categories": [
           {
-            "title": "Frontend",
+            "title": "Frontend Development",
             "icon": "palette",
             "accentFrom": "#06b6d4",
             "accentTo": "#2563eb",
             "skills": [
-              { "name": "React.js", "level": 92 },
-              { "name": "Next.js", "level": 88 },
-              { "name": "JavaScript (ES6+)", "level": 90 },
-              { "name": "HTML & CSS", "level": 95 },
-              { "name": "Tailwind CSS", "level": 89 }
+              "HTML5",
+              "CSS3",
+              "JavaScript (ES6+)",
+              "React.js",
+              "Next.js",
+              "TypeScript",
+              "Redux Toolkit",
+              "Tailwind CSS",
+              "Bootstrap",
+              "Framer Motion"
             ]
           },
           {
-            "title": "Backend",
+            "title": "Backend Development",
             "icon": "server",
             "accentFrom": "#8b5cf6",
             "accentTo": "#9333ea",
             "skills": [
-              { "name": "Node.js", "level": 85 },
-              { "name": "Express.js", "level": 83 },
-              { "name": "MongoDB", "level": 80 },
-              { "name": "JWT Auth", "level": 82 },
-              { "name": "Socket.io", "level": 75 }
+              "Node.js",
+              "Express.js",
+              "Rust (Axum)",
+              "REST API Development",
+              "JWT Authentication",
+              "Authentication & Authorization",
+              "Middleware",
+              "Zod",
+              "API Integration"
             ]
           },
           {
-            "title": "Tools & Others",
-            "icon": "wrench",
+            "title": "Database & ORM",
+            "icon": "database",
             "accentFrom": "#10b981",
             "accentTo": "#0d9488",
             "skills": [
-              { "name": "Git & GitHub", "level": 91 },
-              { "name": "Redux Toolkit", "level": 84 },
-              { "name": "Zustand", "level": 80 },
-              { "name": "Cloudinary", "level": 77 },
-              { "name": "Bootstrap", "level": 86 }
+              "MongoDB",
+              "MongoDB Atlas",
+              "SQL",
+              "NoSQL",
+              "PostgreSQL",
+              "Neon",
+              "Drizzle ORM"
+            ]
+          },
+          {
+            "title": "AI & Intelligent Systems",
+            "icon": "cpu",
+            "accentFrom": "#22d3ee",
+            "accentTo": "#818cf8",
+            "skills": [
+              "AI API Integration",
+              "LLM Integration",
+              "AI-Powered Application Development",
+              "AI Agent Development",
+              "Prompt Engineering",
+              "Intelligent Workflow Development",
+              "Agentic Workflows"
+            ]
+          },
+          {
+            "title": "Automation & Business Systems",
+            "icon": "workflow",
+            "accentFrom": "#f59e0b",
+            "accentTo": "#ec4899",
+            "skills": [
+              "n8n",
+              "GoHighLevel (GHL)",
+              "Workflow Automation",
+              "CRM Automation",
+              "Business Process Automation",
+              "Lead Generation Automation",
+              "Marketing Automation"
+            ]
+          },
+          {
+            "title": "Cloud Infrastructure & DevOps",
+            "icon": "cloud",
+            "accentFrom": "#38bdf8",
+            "accentTo": "#6366f1",
+            "skills": [
+              "AWS EC2",
+              "AWS S3",
+              "AWS IAM",
+              "Docker (Working Knowledge)",
+              "Cloud Deployment",
+              "Server Management",
+              "Environment Configuration",
+              "Production Deployment"
+            ]
+          },
+          {
+            "title": "Mobile Development",
+            "icon": "smartphone",
+            "accentFrom": "#34d399",
+            "accentTo": "#06b6d4",
+            "skills": [
+              "React Native",
+              "Expo"
+            ]
+          },
+          {
+            "title": "CMS & Website Platforms",
+            "icon": "globe",
+            "accentFrom": "#c084fc",
+            "accentTo": "#ec4899",
+            "skills": [
+              "WordPress",
+              "Elementor"
+            ]
+          },
+          {
+            "title": "Development Tools & Services",
+            "icon": "wrench",
+            "accentFrom": "#60a5fa",
+            "accentTo": "#818cf8",
+            "skills": [
+              "Git",
+              "GitHub",
+              "Visual Studio Code",
+              "Vercel",
+              "Render",
+              "Cloudinary",
+              "Upstash",
+              "Brevo",
+              "shadcn/ui",
+              "Three.js"
             ]
           }
         ],
-        "badges": [
-          "HTML", "CSS", "JavaScript", "React.js", "Next.js",
-          "Node.js", "Express.js", "MongoDB", "Tailwind CSS",
-          "Redux", "Zustand", "Git", "GitHub", "Socket.io",
-          "JWT", "Cloudinary", "Bootstrap"
-        ]
+        "badges": [],
+        "exploring": {
+          "label": "Currently Exploring",
+          "subtitle": "Areas I am actively studying and experimenting with beyond my daily production stack.",
+          "items": [
+            "Advanced AI Agent Architectures",
+            "Agentic Workflows",
+            "Advanced LLM Integrations",
+            "Intelligent Software Systems",
+            "Cloud Infrastructure",
+            "Scalable Backend Architecture",
+            "Advanced Business Automation"
+          ]
+        }
       },
 
       "resume": {
         "eyebrow": "Curriculum Vitae",
         "title": "My",
         "highlight": "Resume",
-        "subtitle": "Preview my resume right here or download it for later.",
+        "subtitle": "Full-Stack Developer, AI & Automation Engineer, and AI Agent Builder — preview or download my resume.",
         "file": "/ArafatRahmanResume.pdf",
         "modalTitle": "Arafat Rahman — Resume",
         "downloadLabel": "Download Resume",
         "viewLabel": "View Resume"
       },
 
-      "education": {
-        "enabled": false,
-        "eyebrow": "Education",
-        "title": "Academic",
-        "highlight": "Background",
-        "items": []
-      },
-
       "contact": {
         "eyebrow": "Get In Touch",
         "title": "Let's",
         "highlight": "Work Together",
-        "subtitle": "Have a project in mind or just want to say hello? Drop me a message — I'd love to hear from you.",
+        "subtitle": "Looking to collaborate on a full-stack application, AI agent, backend system, or automation workflow? Send a message.",
         "endpoint": "https://get-mail-backend.onrender.com/send",
         "formTitle": "Send a Message",
+        "collaborationTitle": "Open to Collaborating On",
+        "collaborationInterests": [
+          "Full-Stack Software Development",
+          "AI-Powered Applications",
+          "AI Agent Development",
+          "Business Process Automation",
+          "Mobile & Cross-Platform Apps",
+          "Technical Collaboration"
+        ],
         "info": [
           { "icon": "mail", "label": "Email", "value": "arafat.rahman.6003@gmail.com", "href": "mailto:arafat.rahman.6003@gmail.com", "accentFrom": "#06b6d4", "accentTo": "#3b82f6" },
           { "icon": "phone", "label": "Phone", "value": "+880 1580-578264", "href": "tel:+8801580578264", "accentFrom": "#8b5cf6", "accentTo": "#9333ea" },
@@ -451,8 +580,8 @@
   },
 
   "footer": {
-    "tagline": "Full-Stack Developer crafting premium digital experiences.",
+    "tagline": "Full-Stack Developer, AI & Automation Engineer, and AI Agent Builder shipping scalable web, mobile, and intelligent systems.",
     "bigText": "Let's build something great.",
-    "credit": "Designed & Built with Next.js, Three.js & Framer Motion"
+    "credit": "Built with Next.js, Tailwind CSS, Three.js & Framer Motion"
   }
 }

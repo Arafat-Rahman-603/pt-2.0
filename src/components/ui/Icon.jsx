@@ -1,7 +1,8 @@
 import {
-  BookOpen, Code, Facebook, FolderOpen, Gauge, GitBranch, Github, House,
-  Linkedin, Mail, MapPin, Palette, Phone, Server, Shield, Target, User,
-  Wrench, Zap, Sparkles,
+  BookOpen, Bot, Briefcase, Cloud, Code, Compass, Cpu, Database, Facebook,
+  FolderOpen, Gauge, GitBranch, Github, Globe, GraduationCap, House, Layers,
+  Linkedin, Mail, MapPin, Palette, Phone, Radio, Server, Shield, Smartphone,
+  Target, User, Workflow, Wrench, Zap, Sparkles,
 } from "lucide-react";
 
 /**
@@ -10,22 +11,34 @@ import {
  */
 const ICONS = {
   "book-open": BookOpen,
+  bot: Bot,
+  briefcase: Briefcase,
+  cloud: Cloud,
   code: Code,
+  compass: Compass,
+  cpu: Cpu,
+  database: Database,
   facebook: Facebook,
   "folder-open": FolderOpen,
   gauge: Gauge,
   "git-branch": GitBranch,
   github: Github,
+  globe: Globe,
+  "graduation-cap": GraduationCap,
   home: House,
+  layers: Layers,
   linkedin: Linkedin,
   mail: Mail,
   "map-pin": MapPin,
   palette: Palette,
   phone: Phone,
+  radio: Radio,
   server: Server,
   shield: Shield,
+  smartphone: Smartphone,
   target: Target,
   user: User,
+  workflow: Workflow,
   wrench: Wrench,
   zap: Zap,
 };
