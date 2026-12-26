@@ -114,9 +114,14 @@ function StickyChapterCard({ chapter, index, total, progress }) {
     [0, index === total - 1 ? 0 : 0.35]
   );
 
+  const isLast = index === total - 1;
   return (
     <div
-      className="sticky flex min-h-[24rem] items-start justify-center md:h-[62dvh] lg:h-[66dvh]"
+      className={
+        isLast
+          ? "sticky flex items-start justify-center pb-4"
+          : "sticky flex min-h-[24rem] items-start justify-center md:h-[62dvh] lg:h-[66dvh]"
+      }
       style={{ top: `calc(5.25rem + ${index * 14}px)` }}
     >
       <motion.article

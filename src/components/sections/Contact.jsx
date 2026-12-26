@@ -7,7 +7,7 @@ import Reveal from "@/components/ui/Reveal";
 import Icon from "@/components/ui/Icon";
 
 /** Floating-label field — pure CSS (peer + :placeholder-shown), no JS state. */
-function Field({ field }) {
+function Field({ field, grow = false }) {
   const id = `contact-${field.name}`;
   const common = {
     id,
@@ -16,10 +16,10 @@ function Field({ field }) {
     placeholder: " ",
     autoComplete: field.autoComplete,
     className:
-      "peer w-full resize-none rounded-2xl border border-white/10 bg-white/[0.04] px-4 pb-3 pt-6 text-sm text-white outline-none transition-[border-color,background-color,box-shadow] duration-300 focus:border-cyan-400/60 focus:bg-white/[0.07] focus:shadow-[0_0_0_4px_rgba(34,211,238,0.1)]",
+      `peer w-full resize-none rounded-2xl border border-white/10 bg-white/[0.04] px-4 pb-3 pt-6 text-sm text-white outline-none transition-[border-color,background-color,box-shadow] duration-300 focus:border-cyan-400/60 focus:bg-white/[0.07] focus:shadow-[0_0_0_4px_rgba(34,211,238,0.1)]${grow ? " h-full min-h-[9rem]" : ""}`,
   };
   return (
-    <div className="relative">
+    <div className={grow ? "relative flex-1" : "relative"}>
       {field.type === "textarea" ? <textarea rows={field.rows ?? 5} {...common} /> : <input type={field.type} {...common} />}
       <label
         htmlFor={id}
@@ -74,7 +74,7 @@ export default function Contact({ data, socials = [] }) {
       <div className="container-x">
         <SectionHeading eyebrow={data.eyebrow} title={data.title} highlight={data.highlight} subtitle={data.subtitle} />
 
-        <div className="grid gap-6 sm:gap-8 lg:grid-cols-5">
+        <div className="grid items-stretch gap-6 sm:gap-8 lg:grid-cols-5">
           {/* Info */}
           <div className="flex min-w-0 flex-col gap-4 lg:col-span-2">
             {data.info.map((info, i) => {
@@ -150,19 +150,19 @@ export default function Contact({ data, socials = [] }) {
           </div>
 
           {/* Form */}
-          <Reveal delay={0.1} y={40} className="min-w-0 lg:col-span-3">
-            <div className="glass relative overflow-hidden rounded-[2rem] p-5 sm:p-8 md:p-10">
+          <Reveal delay={0.1} y={40} className="h-full min-w-0 lg:col-span-3">
+            <div className="glass relative flex h-full flex-col overflow-hidden rounded-[2rem] p-5 sm:p-8 md:p-10">
               <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 size-64 rounded-full bg-cyan-500/15 blur-3xl" />
               <h3 className="relative mb-6 font-display text-2xl font-semibold text-white">{data.formTitle}</h3>
 
-              <form onSubmit={onSubmit} noValidate className="relative flex flex-col gap-4">
+              <form onSubmit={onSubmit} noValidate className="relative flex flex-1 flex-col gap-4">
                 <div className="grid gap-4 sm:grid-cols-2">
                   {textFields.map((f) => (
                     <Field key={f.name} field={f} />
                   ))}
                 </div>
                 {areaFields.map((f) => (
-                  <Field key={f.name} field={f} />
+                  <Field key={f.name} field={f} grow />
                 ))}
 
                 <motion.button

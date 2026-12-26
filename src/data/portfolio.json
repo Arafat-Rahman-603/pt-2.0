@@ -68,7 +68,8 @@
 
   "socials": [
     { "label": "GitHub", "icon": "github", "href": "https://github.com/Arafat-Rahman-603" },
-    { "label": "LinkedIn", "icon": "linkedin", "href": "https://www.linkedin.com/in/arafatrahman603/" }
+    { "label": "LinkedIn", "icon": "linkedin", "href": "https://www.linkedin.com/in/arafatrahman603/" },
+    { "label": "Facebook", "icon": "facebook", "href": "https://www.facebook.com/profile.php?id=100076163406145" }
   ],
 
   "navigation": {

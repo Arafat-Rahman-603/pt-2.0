@@ -15,25 +15,25 @@ export default function Skills({ data }) {
           {data.categories.map((cat, ci) => (
             <Reveal key={cat.title} delay={ci * 0.08} y={50} className="h-full">
               <TiltCard max={6} accent={hexToRgb(cat.accentFrom)} className="h-full rounded-3xl">
-                <div className="glass relative h-full overflow-hidden rounded-3xl p-5 sm:p-7">
+                <div className="glass relative h-full overflow-hidden rounded-3xl p-5 sm:p-6">
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full opacity-40 blur-3xl"
                     style={{ background: cat.accentFrom }}
                   />
-                  <div className="relative mb-6 flex items-center gap-4">
+                  <div className="relative mb-4 flex items-center gap-3.5">
                     <span
-                      className="grid size-11 shrink-0 place-items-center rounded-2xl text-white shadow-lg sm:size-12"
+                      className="grid size-11 shrink-0 place-items-center rounded-2xl text-white shadow-lg"
                       style={{ background: `linear-gradient(135deg, ${cat.accentFrom}, ${cat.accentTo})` }}
                     >
                       <Icon name={cat.icon} className="size-5" />
                     </span>
                     <div className="min-w-0">
-                      <h3 className="font-display text-lg font-semibold text-white sm:text-xl">{cat.title}</h3>
+                      <h3 className="font-display text-lg font-semibold leading-snug text-white">{cat.title}</h3>
                       <p className="text-xs text-gray-500">{cat.skills.length} capabilities</p>
                     </div>
                   </div>
-                  <ul className="relative flex flex-wrap gap-2">
+                  <ul className="relative flex flex-wrap gap-1.5 sm:gap-2">
                     {cat.skills.map((skill) => {
                       const label = typeof skill === "string" ? skill : skill.name;
                       return (
@@ -81,8 +81,8 @@ export default function Skills({ data }) {
         )}
 
         {data.exploring?.items?.length > 0 && (
-          <Reveal y={32} className="mx-auto mt-12 max-w-4xl sm:mt-16">
-            <div className="glass relative overflow-hidden rounded-3xl p-5 sm:p-8">
+          <Reveal y={32} className="mt-8 sm:mt-10">
+            <div className="glass relative overflow-hidden rounded-3xl p-5 sm:p-7">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-20 -bottom-20 size-56 rounded-full bg-violet-500/15 blur-3xl"

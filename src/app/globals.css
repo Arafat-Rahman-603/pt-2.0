@@ -79,7 +79,7 @@
 }
 
 @utility section-pad {
-  padding-block: clamp(4.25rem, 3.5rem + 5.5vw, 9rem);
+  padding-block: clamp(3.75rem, 3rem + 3vw, 6rem);
   padding-inline: clamp(1rem, 0.5rem + 2.5vw, 4rem);
 }
 

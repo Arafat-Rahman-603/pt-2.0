@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import Icon from "@/components/ui/Icon";
 import { cn } from "@/lib/utils";
 
@@ -57,19 +57,19 @@ export default function Navbar({ navigation, siteName }) {
         animate={{ y: hidden && !open ? -110 : 0, opacity: 1 }}
         transition={{ duration: 0.5, ease: EASE }}
         className={cn(
-          "fixed inset-x-0 top-0 z-50 flex justify-center px-3 transition-[padding] duration-500 sm:px-4",
-          scrolled ? "pt-3" : "pt-4 sm:pt-5"
+          "fixed inset-x-0 top-0 z-50 flex justify-center transition-[padding] duration-500",
+          scrolled ? "px-3 pt-3 sm:px-4" : "px-4 pt-4 sm:px-8 sm:pt-5 lg:px-16"
         )}
       >
         <div
           className={cn(
-            "flex w-full items-center justify-between gap-2 rounded-full transition-all duration-500",
+            "flex w-full items-center justify-between gap-2 rounded-full transition-all duration-500 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center",
             scrolled
-              ? "max-w-4xl border border-white/10 bg-[#030712]/70 px-3 py-2 pl-4 shadow-[0_20px_50px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:pl-6"
-              : "max-w-7xl border border-transparent px-1 py-2 sm:px-2"
+              ? "max-w-4xl border border-white/10 bg-[#030712]/75 px-3 py-2 pl-4 shadow-[0_20px_50px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:pl-6"
+              : "container-x border border-transparent py-2"
           )}
         >
-          <a href="#home" className="group flex shrink-0 items-center gap-0.5 whitespace-nowrap font-display text-xl font-bold tracking-tight" aria-label={`${siteName} — home`}>
+          <a href="#home" className="group flex shrink-0 items-center gap-0.5 justify-self-start whitespace-nowrap font-display text-xl font-bold tracking-tight" aria-label={`${siteName} — home`}>
             <span className="text-gradient">{brand}</span>
             <span className="text-cyan-400 transition-transform duration-300 group-hover:scale-150">.</span>
           </a>
@@ -100,14 +100,14 @@ export default function Navbar({ navigation, siteName }) {
             </ul>
           </nav>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2 justify-self-end">
             <a
               href={cta.href}
               data-cursor="hover"
-              className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-white px-4 py-2 text-sm font-semibold text-black transition-colors hover:bg-cyan-300 sm:inline-flex lg:px-5"
+              className="group/cta hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-4 py-2 text-sm font-semibold text-black transition-colors hover:bg-cyan-300 sm:inline-flex lg:px-5"
             >
-              <span className="size-2 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]" aria-hidden="true" />
               {cta.label}
+              <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover/cta:rotate-45" aria-hidden="true" />
             </a>
             <button
               type="button"
@@ -168,8 +168,8 @@ export default function Navbar({ navigation, siteName }) {
               onClick={() => setOpen(false)}
               className="mt-8 flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cyan-500 to-violet-500 py-4 font-semibold text-white"
             >
-              <span className="size-2 rounded-full bg-emerald-300" aria-hidden="true" />
               {cta.label}
+              <ArrowUpRight className="size-4" aria-hidden="true" />
             </a>
           </motion.div>
         )}

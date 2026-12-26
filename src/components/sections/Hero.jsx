@@ -58,20 +58,20 @@ export default function Hero({ data }) {
     >
       <div aria-hidden="true" className="grid-bg pointer-events-none absolute inset-0" />
 
-      <div className="container-x relative grid items-center gap-8 sm:gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-6">
+      <div className="container-x relative grid items-center gap-8 sm:gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
         {/* ── Copy ── */}
         <motion.div style={{ y: textY, opacity: textOpacity }} className="order-2 min-w-0 text-center lg:order-1 lg:text-left">
           <motion.div
-            initial={{ opacity: 0, y: -14 }}
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1, duration: 0.7, ease: EASE }}
-            className="glass mb-6 inline-flex max-w-full items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] text-gray-300 sm:mb-7 sm:gap-2.5 sm:px-4 sm:text-xs"
+            className="mb-4 inline-flex max-w-full items-center gap-3 lg:mb-5"
           >
-            <span className="relative flex size-2 shrink-0">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:hidden" />
-              <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
+            <span aria-hidden="true" className="h-px w-7 bg-gradient-to-r from-transparent to-cyan-400 lg:hidden" />
+            <span className="font-display text-[11px] font-medium uppercase tracking-[0.22em] text-cyan-300/90 sm:text-xs">
+              {data.badge}
             </span>
-            <span className="truncate">{data.badge}</span>
+            <span aria-hidden="true" className="h-px w-7 bg-gradient-to-r from-cyan-400 to-transparent" />
           </motion.div>
 
           <h1 className="font-display text-[clamp(1.95rem,1.1rem+3.2vw,4.25rem)] font-bold leading-[1.04] tracking-tight text-white">
@@ -94,7 +94,7 @@ export default function Hero({ data }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.7 }}
-            className="mt-4 min-h-[2.25rem] font-display text-base text-cyan-200/90 sm:mt-5 sm:min-h-[2.5rem] sm:text-lg md:text-2xl"
+            className="mt-4 min-h-[2rem] font-display text-base text-cyan-200/90 sm:min-h-[2.25rem] sm:text-lg md:text-2xl"
           >
             <RoleTyper roles={data.roles} />
           </motion.p>
@@ -103,7 +103,7 @@ export default function Hero({ data }) {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8, duration: 0.8, ease: EASE }}
-            className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-gray-400 sm:mt-6 sm:text-base md:text-lg lg:mx-0"
+            className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-gray-400 sm:text-base md:text-lg lg:mx-0"
           >
             {data.description}
           </motion.p>
@@ -112,7 +112,7 @@ export default function Hero({ data }) {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.95, duration: 0.8, ease: EASE }}
-            className="mt-7 flex flex-wrap justify-center gap-3 sm:mt-9 sm:gap-4 lg:justify-start"
+            className="mt-7 flex flex-wrap justify-center gap-3 sm:gap-4 lg:justify-start"
           >
             <MagneticButton href={data.primaryCta.href}>
               {data.primaryCta.label}
@@ -128,10 +128,10 @@ export default function Hero({ data }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.15, duration: 0.8 }}
-            className="mt-10 grid max-w-md grid-cols-3 gap-3 sm:mt-12 sm:gap-6 max-lg:mx-auto"
+            className="mt-9 grid max-w-md grid-cols-3 gap-3 sm:mt-10 sm:gap-6 max-lg:mx-auto"
           >
             {data.stats.map((s) => (
-              <div key={s.label} className="min-w-0 border-l border-white/10 pl-3 text-left sm:pl-4">
+              <div key={s.label} className="min-w-0 border-t border-white/10 pt-3.5 text-center lg:border-l lg:border-t-0 lg:pl-4 lg:pt-0 lg:text-left">
                 <dt className="sr-only">{s.label}</dt>
                 <dd className="font-display text-2xl font-bold text-white sm:text-3xl md:text-4xl">
                   <Counter value={s.value} suffix={s.suffix} />

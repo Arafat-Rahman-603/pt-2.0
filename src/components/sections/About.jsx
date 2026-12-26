@@ -39,17 +39,16 @@ export default function About({ data }) {
   const imgWrap = useRef(null);
   const { scrollYProgress } = useScroll({ target: imgWrap, offset: ["start end", "end start"] });
   const imgY = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
-  const rotate = useTransform(scrollYProgress, [0, 1], [-3, 2]);
 
   return (
     <section id="about" className="section-pad relative">
       <div className="container-x">
         <SectionHeading eyebrow={data.eyebrow} title={data.title} highlight={data.highlight} subtitle={data.subtitle} />
 
-        <div className="grid items-center gap-12 sm:gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+        <div className="grid items-start gap-12 sm:gap-14 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
           {/* Portrait */}
-          <Reveal y={60} className="relative mx-auto w-full max-w-[18.5rem] px-3 sm:max-w-sm sm:px-0 lg:max-w-none">
-            <motion.div ref={imgWrap} style={{ rotate }} className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/10 shadow-2xl">
+          <Reveal y={48} className="relative mx-auto w-full max-w-[18.5rem] sm:max-w-sm lg:sticky lg:top-28 lg:max-w-none">
+            <div ref={imgWrap} className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/10 shadow-2xl">
               <motion.div style={{ y: imgY }} className="absolute -inset-[10%]">
                 <Image src={data.image} alt={data.imageAlt} fill sizes="(min-width: 1024px) 30vw, 80vw" className="object-cover" />
               </motion.div>
@@ -58,8 +57,8 @@ export default function About({ data }) {
                 <p className="font-display text-base font-semibold text-white sm:text-lg">{data.name}</p>
                 <p className="text-xs text-cyan-300/90">{data.badge}</p>
               </div>
-            </motion.div>
-            <div aria-hidden="true" className="pointer-events-none absolute -inset-2 -z-10 rounded-[2.5rem] bg-gradient-to-br from-cyan-500/30 via-blue-500/10 to-violet-500/30 blur-2xl sm:-inset-4" />
+            </div>
+            <div aria-hidden="true" className="pointer-events-none absolute -inset-2 -z-10 rounded-[2.5rem] bg-gradient-to-br from-cyan-500/25 via-blue-500/10 to-violet-500/25 blur-2xl sm:-inset-3" />
           </Reveal>
 
           {/* Copy */}
@@ -87,7 +86,7 @@ export default function About({ data }) {
 
             <RevealGroup className="mt-5 grid gap-4 sm:mt-6 md:grid-cols-3">
               {data.highlights.map((h) => (
-                <RevealItem key={h.title} className="group glass rounded-2xl p-5 transition-colors hover:border-cyan-400/30">
+                <RevealItem key={h.title} className="group glass flex h-full flex-col rounded-2xl p-5 transition-colors hover:border-cyan-400/30">
                   <span className="mb-3 grid size-10 place-items-center rounded-xl bg-cyan-400/10 text-cyan-300 transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-6">
                     <Icon name={h.icon} className="size-5" />
                   </span>
