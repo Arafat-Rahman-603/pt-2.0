@@ -7,7 +7,7 @@ import { hexToRgb } from "@/lib/utils";
 
 export default function Skills({ data }) {
   return (
-    <section id="skills" className="section-pad relative">
+    <section id="skills" className="section-pad defer-section relative">
       <div className="container-x">
         <SectionHeading eyebrow={data.eyebrow} title={data.title} highlight={data.highlight} subtitle={data.subtitle} />
 

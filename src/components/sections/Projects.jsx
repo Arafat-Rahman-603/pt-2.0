@@ -8,6 +8,7 @@ import {
   useSpring,
   useMotionTemplate,
   useReducedMotion,
+  useInView,
 } from "framer-motion";
 import { ArrowUpRight, Github } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -50,7 +51,7 @@ function ProjectCard({ project, index, total, className, zoomOnScroll = false, e
           alt={`${project.title} — screenshot`}
           fill
           loading={eager ? "eager" : "lazy"}
-          sizes={compact ? "(min-width: 1280px) 27rem, 23rem" : "(min-width: 640px) 50vw, 100vw"}
+          sizes={compact ? "(min-width: 1280px) 432px, (min-width: 1024px) 384px, 100vw" : "(min-width: 640px) 50vw, 100vw"}
           className={cn(
             "object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105",
             zoomOnScroll && "sd-zoom"
@@ -256,6 +257,7 @@ function TunnelCard({ project, index, total, progress, center, span, eager }) {
 
 function FlyThroughProjects({ data }) {
   const section = useRef(null);
+  const nearViewport = useInView(section, { once: true, margin: "1200px 0px" });
   const total = data.items.length;
   const firstCenter = 0.14;
   const lastCenter = 0.86;
@@ -315,7 +317,7 @@ function FlyThroughProjects({ data }) {
               progress={smooth}
               center={firstCenter + i * span}
               span={span}
-              eager
+              eager={nearViewport}
             />
           ))}
         </div>

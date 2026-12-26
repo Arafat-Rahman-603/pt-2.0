@@ -10,9 +10,9 @@ export default function TechMarquee({ items }) {
   const ref = useRef(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const x1 = useTransform(scrollYProgress, [0, 1], ["0%", "-35%"]);
-  const x2 = useTransform(scrollYProgress, [0, 1], ["-35%", "0%"]);
-  const row = [...items, ...items, ...items];
+  const x1 = useTransform(scrollYProgress, [0, 1], ["0%", "-28%"]);
+  const x2 = useTransform(scrollYProgress, [0, 1], ["-28%", "0%"]);
+  const row = [...items, ...items];
 
   return (
     <section ref={ref} aria-label="Technologies" className="relative overflow-hidden py-10 md:py-14">
@@ -27,6 +27,7 @@ export default function TechMarquee({ items }) {
             {row.map((t, i) => (
               <li
                 key={`${t}-${i}`}
+                aria-hidden={r === 0 && i >= items.length ? "true" : undefined}
                 className={
                   r === 0
                     ? "font-display text-[clamp(1.35rem,0.9rem+2.8vw,3.5rem)] font-bold uppercase tracking-tight text-white/90"

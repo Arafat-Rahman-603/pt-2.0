@@ -20,13 +20,14 @@ function hasWebGL() {
 const noopSubscribe = () => () => {};
 
 /**
- * Shows the optimized static avatar instantly (LCP-friendly), then swaps to
- * the interactive WebGL depth portrait once its textures are ready.
- * The render loop pauses whenever the hero is off-screen.
+ * Shows the optimized static avatar instantly (LCP-friendly), then defers
+ * mounting the interactive WebGL depth portrait until idle so initial paint
+ * and hydration stay unblocked.
  */
 export default function PortraitStage({ portrait, className }) {
   const ref = useRef(null);
   const webgl = useSyncExternalStore(noopSubscribe, hasWebGL, () => false);
+  const [mount3D, setMount3D] = useState(false);
   const [ready, setReady] = useState(false);
   const [visible, setVisible] = useState(true);
 
@@ -36,7 +37,35 @@ export default function PortraitStage({ portrait, className }) {
     return () => io.disconnect();
   }, []);
 
-  const onReady = useCallback(() => setReady(true), []);
+  useEffect(() => {
+    if (!webgl) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saveData = Boolean(navigator.connection?.saveData);
+    if (reduce || saveData) return;
+
+    let cancelled = false;
+    let idleId;
+    let timerId;
+    const start = () => {
+      if (!cancelled) setMount3D(true);
+    };
+
+    if ("requestIdleCallback" in window) {
+      idleId = window.requestIdleCallback(start, { timeout: 1200 });
+    } else {
+      timerId = window.setTimeout(start, 550);
+    }
+
+    return () => {
+      cancelled = true;
+      if (idleId !== undefined && "cancelIdleCallback" in window) window.cancelIdleCallback(idleId);
+      if (timerId !== undefined) window.clearTimeout(timerId);
+    };
+  }, [webgl]);
+
+  const onReady = useCallback(() => {
+    requestAnimationFrame(() => setReady(true));
+  }, []);
 
   return (
     <div ref={ref} className={cn("relative overflow-hidden", className)}>
@@ -59,7 +88,7 @@ export default function PortraitStage({ portrait, className }) {
         )}
       />
 
-      {webgl && (
+      {webgl && mount3D && (
         <div className={cn("absolute inset-0 transition-opacity duration-700", ready ? "opacity-100" : "opacity-0")} aria-hidden="true">
           <Portrait3D image={portrait.image} depth={portrait.depth} active={visible} onReady={onReady} />
         </div>

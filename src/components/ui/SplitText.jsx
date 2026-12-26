@@ -1,11 +1,12 @@
 "use client";
-import { motion } from "framer-motion";
+import { Fragment } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 
 const EASE = [0.16, 1, 0.3, 1];
 
 /**
- * Word-by-word masked reveal. Each word slides up from behind a clip mask.
- * Screen readers get the full sentence via aria-label.
+ * Word-by-word masked reveal. Each word slides up from behind a clip mask
+ * without duplicating text in the DOM or accessibility tree.
  */
 export default function SplitText({
   text,
@@ -18,8 +19,26 @@ export default function SplitText({
   stagger = 0.06,
   animateOnMount = false,
 }) {
-  const Cmp = motion[as] ?? motion.span;
+  const reduce = useReducedMotion();
   const words = text.split(" ");
+
+  if (reduce) {
+    const PlainCmp = as;
+    return (
+      <PlainCmp className={className}>
+        {words.map((word, i) => (
+          <Fragment key={i}>
+            <span className={`${wordClassName ?? ""} ${highlight.includes(word) ? highlightClassName : ""}`}>
+              {word}
+            </span>
+            {i < words.length - 1 && " "}
+          </Fragment>
+        ))}
+      </PlainCmp>
+    );
+  }
+
+  const Cmp = motion[as] ?? motion.span;
   const trigger = animateOnMount
     ? { initial: "hidden", animate: "show" }
     : { initial: "hidden", whileInView: "show", viewport: { once: true, amount: 0.5 } };
@@ -30,9 +49,8 @@ export default function SplitText({
       variants={{ hidden: {}, show: { transition: { staggerChildren: stagger, delayChildren: delay } } }}
       {...trigger}
     >
-      <span className="sr-only">{text}</span>
       {words.map((word, i) => (
-        <span key={i} aria-hidden="true">
+        <Fragment key={i}>
           <span className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom">
             <motion.span
               className={`inline-block will-change-transform ${wordClassName ?? ""} ${
@@ -47,7 +65,7 @@ export default function SplitText({
             </motion.span>
           </span>
           {i < words.length - 1 && " "}
-        </span>
+        </Fragment>
       ))}
     </Cmp>
   );

@@ -16,7 +16,7 @@ export default function Resume({ data }) {
   const close = () => dialog.current?.close();
 
   return (
-    <section id="resume" className="section-pad relative">
+    <section id="resume" className="section-pad defer-section relative">
       <div className="container-x">
         <SectionHeading eyebrow={data.eyebrow} title={data.title} highlight={data.highlight} subtitle={data.subtitle} />
 

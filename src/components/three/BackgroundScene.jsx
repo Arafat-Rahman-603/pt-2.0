@@ -5,7 +5,7 @@
  * purity/immutability lint rules are disabled for this file only.
  */
 /* eslint-disable react-hooks/immutability, react-hooks/purity */
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Stars, AdaptiveDpr } from "@react-three/drei";
 import { useReducedMotion } from "framer-motion";
@@ -26,20 +26,28 @@ const input = { mx: 0, my: 0, scroll: 0 };
 
 function useGlobalInput() {
   useEffect(() => {
+    let maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const updateMax = () => {
+      maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    };
     const onMove = (e) => {
       input.mx = (e.clientX / window.innerWidth) * 2 - 1;
       input.my = -(e.clientY / window.innerHeight) * 2 + 1;
     };
     const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      input.scroll = max > 0 ? window.scrollY / max : 0;
+      input.scroll = maxScroll > 0 ? window.scrollY / maxScroll : 0;
     };
+    const ro = "ResizeObserver" in window ? new ResizeObserver(updateMax) : null;
+    ro?.observe(document.documentElement);
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", updateMax, { passive: true });
     onScroll();
     return () => {
+      ro?.disconnect();
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", updateMax);
     };
   }, []);
 }
@@ -174,7 +182,15 @@ function ScrollGroup({ children }) {
 export default function BackgroundScene() {
   const mobile = useMediaQuery("(max-width: 767px)");
   const reduce = !!useReducedMotion();
-  const cfg = { count: mobile ? 32 : 72, stars: mobile ? 500 : 1400, follow: !mobile, reduce };
+  const [tabHidden, setTabHidden] = useState(false);
+  const cfg = { count: mobile ? 28 : 56, stars: mobile ? 350 : 900, follow: !mobile, reduce };
+
+  useEffect(() => {
+    const onVisibility = () => setTabHidden(document.hidden);
+    onVisibility();
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
 
   useGlobalInput();
 
@@ -182,7 +198,7 @@ export default function BackgroundScene() {
     <Canvas
       camera={{ position: [0, 0, 8], fov: 60 }}
       dpr={[1, 1.25]}
-      frameloop={cfg.reduce ? "demand" : "always"}
+      frameloop={tabHidden ? "never" : cfg.reduce ? "demand" : "always"}
       gl={{ antialias: false, alpha: true, powerPreference: "high-performance", stencil: false, depth: false }}
       performance={{ min: 0.4 }}
       style={{ position: "absolute", inset: 0 }}

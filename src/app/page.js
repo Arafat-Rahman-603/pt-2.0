@@ -32,7 +32,7 @@ export default function HomePage() {
           <TechMarquee items={home.marquee} />
           <Journey data={home.journey} />
           <Projects data={home.projects} />
-          <Reviews data={home.reviews} />
+          {home.reviews?.enabled && <Reviews data={home.reviews} />}
           <About data={home.about} />
           <Skills data={home.skills} />
           <Resume data={home.resume} />

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useFinePointer } from "@/hooks/useMediaQuery";
 
@@ -17,16 +17,32 @@ export default function CustomCursor() {
   const [hover, setHover] = useState(false);
   const [down, setDown] = useState(false);
   const [visible, setVisible] = useState(false);
+  const visibleRef = useRef(false);
+  const hoverRef = useRef(false);
 
   useEffect(() => {
     if (!fine) return;
     const move = (e) => {
       x.set(e.clientX);
       y.set(e.clientY);
-      setVisible(true);
+      if (!visibleRef.current) {
+        visibleRef.current = true;
+        setVisible(true);
+      }
     };
-    const over = (e) => setHover(!!e.target.closest("a, button, [data-cursor='hover'], input, textarea, label"));
-    const leave = () => setVisible(false);
+    const over = (e) => {
+      const next = !!e.target.closest("a, button, [data-cursor='hover'], input, textarea, label");
+      if (hoverRef.current !== next) {
+        hoverRef.current = next;
+        setHover(next);
+      }
+    };
+    const leave = () => {
+      if (visibleRef.current) {
+        visibleRef.current = false;
+        setVisible(false);
+      }
+    };
     const md = () => setDown(true);
     const mu = () => setDown(false);
     window.addEventListener("pointermove", move, { passive: true });

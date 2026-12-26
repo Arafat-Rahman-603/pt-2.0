@@ -1,5 +1,5 @@
 "use client";
-import { Suspense, useEffect, useMemo, useRef } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useTexture, Sparkles } from "@react-three/drei";
 import * as THREE from "three";
@@ -139,7 +139,7 @@ function PortraitMesh({ image, depth, reduce, onReady }) {
   return (
     <group ref={group}>
       <mesh position={[0, 0, -0.1]}>
-        <planeGeometry args={[width, height, 180, Math.round(180 / (width / height))]} />
+        <planeGeometry args={[width, height, 96, Math.round(96 / (width / height))]} />
         <shaderMaterial
           ref={material}
           vertexShader={vertexShader}
@@ -165,11 +165,11 @@ function OrbitRings({ reduce }) {
   return (
     <group position={[0, 0.35, -0.8]}>
       <mesh ref={a} rotation={[1.2, 0.2, 0]}>
-        <torusGeometry args={[1.12, 0.006, 8, 160]} />
+        <torusGeometry args={[1.12, 0.006, 8, 96]} />
         <meshBasicMaterial color="#22d3ee" transparent opacity={0.55} blending={THREE.AdditiveBlending} />
       </mesh>
       <mesh ref={b} rotation={[1.35, -0.35, 0]}>
-        <torusGeometry args={[1.32, 0.004, 8, 160]} />
+        <torusGeometry args={[1.32, 0.004, 8, 96]} />
         <meshBasicMaterial color="#a78bfa" transparent opacity={0.45} blending={THREE.AdditiveBlending} />
       </mesh>
     </group>
@@ -177,32 +177,43 @@ function OrbitRings({ reduce }) {
 }
 
 export default function Portrait3D({ image, depth, active = true, onReady }) {
+  const [tabHidden, setTabHidden] = useState(false);
   const reduce = useMemo(
     () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     []
   );
 
   useEffect(() => {
+    const onVisibility = () => setTabHidden(document.hidden);
+    onVisibility();
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
+  useEffect(() => {
+    if (!active || tabHidden) return;
     const onMove = (e) => {
       pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
       pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
     };
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => window.removeEventListener("pointermove", onMove);
-  }, []);
+  }, [active, tabHidden]);
+
+  const running = active && !tabHidden;
 
   return (
     <Canvas
       camera={{ position: [0, 0, 5.4], fov: 30 }}
-      dpr={[1, 1.75]}
-      frameloop={active ? "always" : "never"}
+      dpr={[1, 1.5]}
+      frameloop={running ? "always" : "never"}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       style={{ position: "absolute", inset: 0 }}
     >
       <Suspense fallback={null}>
         <OrbitRings reduce={reduce} />
         <PortraitMesh image={image} depth={depth} reduce={reduce} onReady={onReady} />
-        <Sparkles count={40} scale={[3.2, 3.2, 1.5]} size={2.2} speed={reduce ? 0 : 0.35} color="#7dd3fc" opacity={0.7} />
+        <Sparkles count={28} scale={[3.2, 3.2, 1.5]} size={2.2} speed={reduce ? 0 : 0.35} color="#7dd3fc" opacity={0.7} />
       </Suspense>
     </Canvas>
   );

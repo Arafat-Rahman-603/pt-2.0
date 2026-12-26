@@ -1,7 +1,7 @@
 "use client";
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal, { RevealGroup, RevealItem } from "@/components/ui/Reveal";
@@ -12,15 +12,23 @@ import MagneticButton from "@/components/ui/MagneticButton";
 /** Paragraph whose words light up one by one as it scrolls through the viewport. */
 function ScrollLitParagraph({ text, className }) {
   const ref = useRef(null);
+  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.9", "end 0.45"] });
   const words = text.split(" ");
+
+  if (reduce) {
+    return <p className={className}>{text}</p>;
+  }
+
   return (
     <p ref={ref} className={`relative ${className}`}>
-      <span className="sr-only">{text}</span>
       {words.map((w, i) => (
-        <Word key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>
-          {w}
-        </Word>
+        <Fragment key={i}>
+          <Word progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>
+            {w}
+          </Word>
+          {i < words.length - 1 && " "}
+        </Fragment>
       ))}
     </p>
   );
@@ -29,7 +37,7 @@ function ScrollLitParagraph({ text, className }) {
 function Word({ children, progress, range }) {
   const opacity = useTransform(progress, range, [0.15, 1]);
   return (
-    <motion.span aria-hidden="true" style={{ opacity }} className="mr-[0.25em] inline-block">
+    <motion.span style={{ opacity }} className="inline-block">
       {children}
     </motion.span>
   );
@@ -50,7 +58,7 @@ export default function About({ data }) {
           <Reveal y={48} className="relative mx-auto w-full max-w-[18.5rem] sm:max-w-sm lg:sticky lg:top-28 lg:max-w-none">
             <div ref={imgWrap} className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/10 shadow-2xl">
               <motion.div style={{ y: imgY }} className="absolute -inset-[10%]">
-                <Image src={data.image} alt={data.imageAlt} fill sizes="(min-width: 1024px) 30vw, 80vw" className="object-cover" />
+                <Image src={data.image} alt={data.imageAlt} fill sizes="(min-width: 1024px) 38vw, 85vw" className="object-cover" />
               </motion.div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#030712]/80 via-transparent to-transparent" />
               <div className="glass absolute bottom-4 left-4 right-4 rounded-2xl px-4 py-3 sm:bottom-5 sm:left-5 sm:right-5 sm:px-5 sm:py-4">

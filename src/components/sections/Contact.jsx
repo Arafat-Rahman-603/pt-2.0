@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CircleAlert, CircleCheck, LoaderCircle, Send } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -33,7 +33,10 @@ function Field({ field, grow = false }) {
 
 export default function Contact({ data, socials = [] }) {
   const [state, setState] = useState({ status: "idle", message: "" });
+  const resetTimer = useRef(null);
   const m = data.messages;
+
+  useEffect(() => () => clearTimeout(resetTimer.current), []);
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -43,6 +46,10 @@ export default function Contact({ data, socials = [] }) {
     );
     if (Object.values(body).some((v) => !v)) {
       setState({ status: "error", message: m.validation });
+      return;
+    }
+    if (body.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) {
+      setState({ status: "error", message: "Please enter a valid email address." });
       return;
     }
     setState({ status: "sending", message: "" });
@@ -55,7 +62,8 @@ export default function Contact({ data, socials = [] }) {
       if (res.ok) {
         form.reset();
         setState({ status: "success", message: m.success });
-        setTimeout(() => setState({ status: "idle", message: "" }), 6000);
+        clearTimeout(resetTimer.current);
+        resetTimer.current = setTimeout(() => setState({ status: "idle", message: "" }), 6000);
       } else {
         const err = await res.json().catch(() => null);
         setState({ status: "error", message: err?.error || m.failure });
@@ -70,7 +78,7 @@ export default function Contact({ data, socials = [] }) {
   const areaFields = data.fields.filter((f) => f.type === "textarea");
 
   return (
-    <section id="contact" className="section-pad relative">
+    <section id="contact" className="section-pad defer-section relative">
       <div className="container-x">
         <SectionHeading eyebrow={data.eyebrow} title={data.title} highlight={data.highlight} subtitle={data.subtitle} />
 
@@ -190,6 +198,7 @@ export default function Contact({ data, socials = [] }) {
                     {(state.status === "success" || state.status === "error") && (
                       <motion.p
                         key={state.message}
+                        role={state.status === "error" ? "alert" : "status"}
                         initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -6 }}

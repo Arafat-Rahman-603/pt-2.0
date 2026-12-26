@@ -11,7 +11,7 @@ const EASE = [0.16, 1, 0.3, 1];
 
 /** Typewriter that cycles through roles */
 function RoleTyper({ roles }) {
-  const [state, setState] = useState({ text: "", i: 0, del: false });
+  const [state, setState] = useState({ text: roles[0] ?? "", i: 0, del: false });
   const reduce = useReducedMotion();
 
   useEffect(() => {
@@ -81,6 +81,7 @@ export default function Hero({ data }) {
               delay={0.15}
               className="mb-2 block text-[0.38em] font-medium tracking-normal text-gray-400"
             />
+            {" "}
             <SplitText
               text={data.headline || data.name}
               highlight={data.headlineHighlight || []}
@@ -147,9 +148,7 @@ export default function Hero({ data }) {
         {/* ── 3D Portrait ── */}
         <motion.div
           style={{ y: portraitY, scale: portraitScale }}
-          initial={{ opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.2, ease: EASE }}
+          initial={false}
           className="order-1 min-w-0 lg:order-2"
         >
           <PortraitStage
